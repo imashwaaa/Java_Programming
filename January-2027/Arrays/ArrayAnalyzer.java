@@ -2,6 +2,115 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class ArrayAnalyzer {
+
+    //printing all elements
+    public static void printArray(int[] arr){
+        for(int i=0; i<arr.length; i++){
+            System.out.println(arr[i]);
+        }
+    }
+
+    //sum
+    public static long calculateSum(int[] arr){
+        long sum = 0;
+        for(int i=0; i<arr.length; i++){
+            sum+=arr[i];
+        }
+        return sum;
+    }
+
+    //average
+    public static double calculateAverage(int[] arr){
+        return (double)calculateSum(arr)/arr.length;
+    }
+
+    //find Largest
+    public static int findLargest(int[] arr){
+        int largest = arr[0];
+        for(int i=1; i<arr.length; i++){
+            if(arr[i]>largest){
+                largest=arr[i];
+            }
+        }
+        return largest;
+    }
+
+    //find smallest
+    public static int findSmallest(int[] arr){
+        int smallest = arr[0];
+        for(int i=1; i<arr.length; i++){
+            if(arr[i]<smallest){
+                smallest=arr[i];
+            }
+        }
+        return smallest;
+    }
+
+    //second largest distinct
+    public static int findSecondLargestDistinct(int[] arr){
+        if (arr==null || arr.length<2){
+        return Integer.MIN_VALUE;
+        }
+
+        else{
+            long largestD = Long.MIN_VALUE;
+            long secondLargest = Long.MIN_VALUE;
+            for (int i=0; i<arr.length; i++){
+                if (arr[i]>largestD){
+                    secondLargest=largestD;
+                    largestD=arr[i];
+                }
+                else if(arr[i]>secondLargest && arr[i]!=largestD){
+                    secondLargest=arr[i];
+                }
+            }
+            if (secondLargest==Long.MIN_VALUE){
+                return Integer.MIN_VALUE;
+            }
+            else{
+                return (int)secondLargest;
+            }
+        }
+    }
+
+    //evencount
+    public static int evenCount(int[] arr){
+        int evenCount = 0;
+        for (int i=0; i<arr.length; i++){
+            if (arr[i]%2==0){
+                evenCount+=1;
+            }
+        }
+        return evenCount;
+    }
+
+    //linear search
+    public static int linearSearch(int[] arr, int target){
+        for(int i=0; i<arr.length; i++){
+            if(arr[i]==target){
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    //reverse array
+    public static void reverseInPlace(int[] arr){
+        int left=0;
+        int right=arr.length-1;
+        int temp;
+        while(left<right){
+            temp=arr[left];
+            arr[left]=arr[right];
+            arr[right]=temp;
+            left++;
+            right--;
+        }
+    }
+
+    
+
+
 public static void main(String[] args){
     Scanner sc = new Scanner(System.in);
     int size = sc.nextInt();
@@ -15,98 +124,31 @@ public static void main(String[] args){
         arr[i]=sc.nextInt();
     }
 
-    //printing all elements
-    for(int i=0; i<arr.length; i++){
-        System.out.println(arr[i]);
-    }
+    printArray(arr);
 
-    //sum and average
-    long sum = 0;
-    double average=0;
-    for(int i=0; i<arr.length; i++){
-        sum+=arr[i];
-    }
-    average=(double) sum/arr.length;
+    long sum = calculateSum(arr);
+    double average = calculateAverage(arr);
     System.out.println(sum);
     System.out.println(average);
 
-    //largest and smallest
-    int largest = arr[0];
-    int smallest = arr[0];
-    for(int i=1; i<arr.length; i++){
-        if(arr[i]>largest){
-            largest=arr[i];
-        }
-        if(arr[i]<smallest){
-            smallest=arr[i];
-        }
-    }
-    System.out.println("Largest: "+largest);
-    System.out.println("Smallest: "+smallest);
+    System.out.println("Largest: " + findLargest(arr));
+    System.out.println("Smallest: " + findSmallest(arr));
+    System.out.println(findSecondLargestDistinct(arr));
 
-    //secondlargest distinct element
-    if (arr==null || arr.length<2){
-        System.out.println(Integer.MIN_VALUE);
-        }
+    int evenCount = evenCount(arr);
+    int oddCount = arr.length - evenCount;
+    System.out.println("Even count: " + evenCount);
+    System.out.println("Odd count: " + oddCount);
 
-    else{
-        long largestD = Long.MIN_VALUE;
-        long secondLargest = Long.MIN_VALUE;
-        for (int i=0; i<arr.length; i++){
-            if (arr[i]>largestD){
-                secondLargest=largestD;
-                largestD=arr[i];
-            }
-            else if(arr[i]>secondLargest && arr[i]!=largestD){
-                secondLargest=arr[i];
-            }
-        }
-        if (secondLargest==Long.MIN_VALUE){
-            System.out.println(Integer.MIN_VALUE);
-        }
-        else{
-            System.out.println(secondLargest);
-        }
-    }
-    //evencount and oddcount
-    int evenCount = 0;
-    int oddCount = 0;
-    for (int i=0; i<arr.length; i++){
-        if (arr[i]%2==0){
-            evenCount+=1;
-        }
-        else{
-            oddCount+=1;
-        }
-    }
-    System.out.println("Even count: "+evenCount);
-    System.out.println("Odd count: "+oddCount);
-
-    //targetfound
     int target = sc.nextInt();
-    boolean found = false;
-    for(int i=0; i<arr.length; i++){
-        if(arr[i]==target){
-            System.out.println("Index: "+i);
-            found = true;
-            break;
-        }
-    }
-    if(!found){
+    int index = linearSearch(arr, target);
+    if (index != -1) {
+        System.out.println("Index: " + index);
+    } else {
         System.out.println("Not found");
     }
 
-    //reverse the array
-    int left=0;
-    int right=arr.length-1;
-    int temp;
-    while(left<right){
-        temp=arr[left];
-        arr[left]=arr[right];
-        arr[right]=temp;
-        left++;
-        right--;
-    }
+    reverseInPlace(arr);
     System.out.println(Arrays.toString(arr));
 
     sc.close();
