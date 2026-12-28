@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class SecondLargest {
 
     public static int findSecondLargest(int[] arr){
@@ -21,6 +23,21 @@ public class SecondLargest {
         }
         else{
             return (int) secondLargest;
+        }
+    }
+
+    //test cases
+    public static void main(String[] args) {
+        int[][] cases = {
+            {10, 10, 5, 8},
+            {5, 5, 5},
+            {-10, -5, -2},
+            {3},
+            null
+        };
+
+        for (int[] arr : cases) {
+            System.out.println(Arrays.toString(arr) + " -> " + findSecondLargest(arr));
         }
     }
     
